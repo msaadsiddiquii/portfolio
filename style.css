@@ -1,0 +1,871 @@
+
+/* =========================================
+   GLOBAL SETTINGS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    color: #111;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    background-color: lightgrey;
+    border-bottom: 5px solid black;
+    padding: 12px 0;
+    z-index: 1000;
+}
+
+.navbar .nav-link {
+    color: #111;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #666;
+}
+
+/* =========================================
+   HERO BANNER
+========================================= */
+
+.hero-banner {
+    min-height: 90vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+
+    background:
+        url('./images/code-background.jpg')
+        center center / cover no-repeat;
+
+    background-color: #111;
+}
+
+/* Dark Overlay */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.94) 0%,
+        rgba(0, 0, 0, 0.85) 50%,
+        rgba(0, 0, 0, 0.65) 100%
+    );
+}
+
+/* Hero Container */
+
+.hero-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding-top: 90px;
+    padding-bottom: 90px;
+}
+
+/* Hero Content */
+
+.hero-content {
+    color: #fff;
+    animation: slideLeft 1s ease forwards;
+}
+
+.intro-text {
+    display: block;
+    font-size: 19px;
+    font-weight: 400;
+    color: #c8c8c8;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.main-heading {
+    font-size: clamp(42px, 5.5vw, 75px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    color: #fff;
+    margin-bottom: 10px;
+    line-height: 1.15;
+}
+
+.profession {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    font-size: 23px;
+    font-weight: 500;
+    color: #c7c7c7;
+
+    margin-bottom: 30px;
+}
+
+.line {
+    width: 45px;
+    height: 3px;
+    background: #fff;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* Hero Description */
+
+.hero-description {
+    max-width: 590px;
+    color: #c2c2c2;
+
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 2;
+
+    margin-bottom: 17px;
+}
+
+/* Hire Button */
+
+.hire-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+
+    padding: 14px 28px;
+
+    background: #fff;
+    color: #111;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    border: 1px solid #fff;
+    border-radius: 4px;
+
+    margin-top: 20px;
+
+    transition: all 0.4s ease;
+}
+
+.hire-btn span {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.hire-btn:hover {
+    background: transparent;
+    color: #fff;
+    transform: translateY(-5px);
+}
+
+.hire-btn:hover span {
+    transform: translate(4px, -4px);
+}
+
+/* =========================================
+   HERO IMAGE
+========================================= */
+
+.hero-image-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    animation: slideRight 1.2s ease forwards;
+}
+
+.laptop-image {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    object-fit: contain;
+
+    position: relative;
+    z-index: 2;
+
+    filter: drop-shadow(0 25px 35px rgba(0,0,0,0.5));
+
+    animation: floating 4s ease-in-out infinite;
+}
+
+/* Image Glow */
+
+.image-glow {
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    background: rgba(255,255,255,0.12);
+    filter: blur(100px);
+    border-radius: 50%;
+}
+
+/* Floating Tags */
+
+.floating-tag {
+    position: absolute;
+    z-index: 3;
+
+    padding: 12px 18px;
+
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.25);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+
+    border-radius: 6px;
+
+    animation: floating 4s ease-in-out infinite;
+}
+
+.tag-one {
+    top: 15%;
+    right: 0;
+}
+
+.tag-one span {
+    color: #fff;
+    margin-right: 5px;
+}
+
+.tag-two {
+    bottom: 15%;
+    left: 0;
+    animation-delay: 1s;
+}
+
+/* Scroll Indicator */
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    color: #aaa;
+    font-size: 9px;
+    letter-spacing: 3px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.scroll-indicator span {
+    width: 1px;
+    height: 25px;
+    background: #fff;
+    animation: scrollDown 1.5s infinite;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideRight {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scrollDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+/* =========================================
+   EDUCATION SECTION
+========================================= */
+
+.education-section {
+    background-color: #fff;
+    color: #000;
+    font-family: Arial, sans-serif;
+    padding: 80px 0;
+}
+
+/* Education Heading */
+
+.section-title {
+    font-size: 42px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.section-description {
+    max-width: 550px;
+    margin: auto;
+    color: #666;
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* Education Card */
+
+.education-card {
+    height: 100%;
+    background: #fff;
+    border: 1px solid #000;
+    padding: 30px;
+    transition: all 0.3s ease;
+}
+
+.education-card:hover {
+    background: #000;
+    color: #fff;
+    transform: translateY(-7px);
+    box-shadow: 8px 8px 0px #ccc;
+}
+
+/* Card Top */
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.education-number {
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.education-status {
+    border: 1px solid currentColor;
+    padding: 6px 12px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* Card Content */
+
+.card-content h3 {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.card-content h5 {
+    font-size: 17px;
+    font-weight: 400;
+    color: #777;
+}
+
+.education-card:hover h5 {
+    color: #ccc;
+}
+
+/* Education Divider */
+
+.education-divider {
+    height: 1px;
+    background: #ddd;
+    margin: 25px 0;
+}
+
+.education-card:hover .education-divider {
+    background: #555;
+}
+
+/* Education Details */
+
+.education-details p {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+.education-details span {
+    font-size: 12px;
+    color: #777;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.education-card:hover .education-details span {
+    color: #aaa;
+}
+
+.education-details strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Education Footer */
+
+.card-footer-custom {
+    border-top: 1px solid #ddd;
+    padding-top: 18px;
+    margin-top: 25px;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.education-card:hover .card-footer-custom {
+    border-color: #555;
+}
+
+/* =========================================
+   SKILLS SECTION
+========================================= */
+
+.our-skills {
+    background-color: lightgray;
+    padding: 80px 0;
+}
+
+/* Skills Cards Container */
+
+.show-skills {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* Individual Skill */
+
+.show-skills .card {
+    width: fit-content;
+    margin: 5px;
+    font-weight: bolder;
+    padding: 15px 25px;
+
+    background-color: #000;
+    color: #fff;
+
+    border: 1px solid #000;
+    border-radius: 1000px;
+
+    transition: all 0.3s ease;
+}
+
+.show-skills .card:hover {
+    background-color: #fff;
+    color: #000;
+    transform: translateY(-5px);
+    box-shadow: 5px 5px 0 #999;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+/* Large Tablets and Small Laptops */
+
+@media (max-width: 1199px) {
+
+    .main-heading {
+        font-size: 60px;
+    }
+
+    .laptop-image {
+        max-width: 450px;
+    }
+
+    .hero-description {
+        max-width: 500px;
+    }
+
+}
+
+/* Tablets */
+
+@media (max-width: 991px) {
+
+    /* Hero */
+
+    .hero-banner {
+        min-height: auto;
+    }
+
+    .hero-container {
+        padding-top: 100px;
+        padding-bottom: 100px;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .main-heading {
+        font-size: clamp(42px, 7vw, 60px);
+    }
+
+    .profession {
+        justify-content: center;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-image-wrapper {
+        margin-top: 60px;
+    }
+
+    .laptop-image {
+        max-width: 420px;
+    }
+
+    .tag-one {
+        right: 5%;
+    }
+
+    .tag-two {
+        left: 5%;
+    }
+
+    /* Education */
+
+    .education-section {
+        padding: 65px 0;
+    }
+
+    .education-card {
+        margin-bottom: 15px;
+    }
+
+    /* Skills */
+
+    .our-skills {
+        padding: 65px 0;
+    }
+
+}
+
+/* Mobile Devices */
+
+@media (max-width: 767px) {
+
+    /* Navbar */
+
+    .navbar {
+        padding: 10px 0;
+    }
+
+    /* Hero */
+
+    .hero-container {
+        padding-top: 80px;
+        padding-bottom: 90px;
+    }
+
+    .intro-text {
+        font-size: 16px;
+        letter-spacing: 2px;
+    }
+
+    .main-heading {
+        font-size: 45px;
+        letter-spacing: -1px;
+    }
+
+    .profession {
+        font-size: 20px;
+        gap: 10px;
+    }
+
+    .line {
+        width: 30px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    .hire-btn {
+        padding: 12px 23px;
+    }
+
+    .hero-image-wrapper {
+        margin-top: 45px;
+    }
+
+    .laptop-image {
+        max-width: 350px;
+    }
+
+    .floating-tag {
+        font-size: 10px;
+        padding: 9px 12px;
+    }
+
+    /* Education */
+
+    .section-title {
+        font-size: 35px;
+    }
+
+    .section-description {
+        font-size: 14px;
+        padding: 0 15px;
+    }
+
+    .education-card {
+        padding: 25px;
+    }
+
+    .card-content h3 {
+        font-size: 26px;
+    }
+
+    .card-content h5 {
+        font-size: 15px;
+    }
+
+    /* Skills */
+
+    .show-skills {
+        gap: 10px;
+    }
+
+    .show-skills .card {
+        padding: 12px 20px;
+        font-size: 13px;
+    }
+
+}
+
+/* Small Mobile Devices */
+
+@media (max-width: 576px) {
+
+    /* Hero */
+
+    .hero-container {
+        padding-top: 75px;
+        padding-bottom: 80px;
+    }
+
+    .main-heading {
+        font-size: 40px;
+        letter-spacing: -1px;
+    }
+
+    .intro-text {
+        font-size: 14px;
+    }
+
+    .profession {
+        font-size: 17px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    .laptop-image {
+        max-width: 290px;
+    }
+
+    .floating-tag {
+        font-size: 9px;
+        padding: 8px 10px;
+    }
+
+    .tag-one {
+        right: 0;
+    }
+
+    .tag-two {
+        left: 0;
+    }
+
+    .scroll-indicator {
+        display: none;
+    }
+
+    /* Education */
+
+    .education-section {
+        padding: 50px 0;
+    }
+
+    .section-title {
+        font-size: 30px;
+        letter-spacing: 1px;
+    }
+
+    .education-card {
+        padding: 22px;
+    }
+
+    .card-top {
+        margin-bottom: 25px;
+    }
+
+    .card-content h3 {
+        font-size: 24px;
+    }
+
+    .education-details strong {
+        font-size: 13px;
+    }
+
+    .card-footer-custom {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    /* Skills */
+
+    .our-skills {
+        padding: 50px 0;
+    }
+
+    .show-skills .card {
+        padding: 10px 16px;
+        font-size: 12px;
+        margin: 3px;
+    }
+
+}
+
+/* Extra Small Screens */
+
+@media (max-width: 360px) {
+
+    .main-heading {
+        font-size: 34px;
+    }
+
+    .profession {
+        font-size: 15px;
+    }
+
+    .laptop-image {
+        max-width: 250px;
+    }
+
+    .education-card {
+        padding: 18px;
+    }
+
+    .section-title {
+        font-size: 26px;
+    }
+
+    .floating-tag {
+        font-size: 8px;
+        padding: 7px 8px;
+    }
+
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+/* Keyboard Accessibility */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #777;
+    outline-offset: 4px;
+}
